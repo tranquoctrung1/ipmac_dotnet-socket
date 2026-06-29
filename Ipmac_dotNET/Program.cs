@@ -27,6 +27,10 @@ try
     // Show
     //ShowWindow(handle, SW_SHOW);
 
+    // file watcher: near-real-time per-channel processing on .dat change
+    FileWatcherController fileWatcher = new FileWatcherController();
+    fileWatcher.Start();
+
     // thread
     MainController main = new MainController();
     main.main();

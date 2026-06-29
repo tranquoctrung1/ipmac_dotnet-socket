@@ -12,6 +12,27 @@ namespace Ipmac_dotNET.Action
 {
     public class GetChannelAction
     {
+        public async Task<bool> ChannelExistsAsync(string channelId)
+        {
+            Connect connect = new Connect();
+            SqlDataReader reader = null;
+            try
+            {
+                connect.Connected();
+                reader = connect.Select($"SELECT 1 FROM t_Channel_Configurations WHERE ChannelId = '{channelId}'");
+                return reader.HasRows;
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                reader?.Close();
+                connect.DisConnected();
+            }
+        }
+
         public async Task<List<ChannelModel>> GetChannelByLoggerId(string loggerid)
         {
             List<ChannelModel> list = new List<ChannelModel>();
